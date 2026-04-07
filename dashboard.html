@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIT Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>SAIT Student Dashboard</h1>
+                <p class="subtitle">Student Activity Intelligence Tracker</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Student Details Card -->
+            <div class="card student-card">
+                <h2>Student Details</h2>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <label>Name:</label>
+                        <span id="studentName">Sachin Kumar</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Roll Number:</label>
+                        <span id="rollNumber">2024001</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Department:</label>
+                        <span id="department">Computer Science & Engineering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Analysis Card -->
+            <div class="card input-card">
+                <h2>Performance Analysis</h2>
+                <p class="card-subtitle">Enter your attendance and marks for intelligent analysis</p>
+                
+                <div class="form-group">
+                    <label for="attendance">Attendance Percentage (%)</label>
+                    <input 
+                        type="number" 
+                        id="attendance" 
+                        placeholder="Enter attendance %" 
+                        min="0" 
+                        max="100"
+                        class="form-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="marks">Marks Obtained</label>
+                    <input 
+                        type="number" 
+                        id="marks" 
+                        placeholder="Enter marks" 
+                        min="0" 
+                        max="100"
+                        class="form-input"
+                    >
+                </div>
+
+                <button class="btn btn-primary" onclick="analyzePerformance()">Analyze Performance</button>
+            </div>
+
+            <!-- Analysis Result Alert -->
+            <div id="alertBox" class="alert-box hidden">
+                <div class="alert-content" id="alertContent"></div>
+            </div>
+
+            <!-- Attendance Summary Card -->
+            <div class="card attendance-card">
+                <h2>Attendance Summary</h2>
+                <p class="card-subtitle">Current Month Attendance Overview</p>
+                
+                <div class="attendance-container">
+                    <!-- Attendance Percentage Circle -->
+                    <div class="attendance-circle-wrapper">
+                        <div class="attendance-circle">
+                            <svg viewBox="0 0 100 100" class="circle-svg">
+                                <circle cx="50" cy="50" r="45" class="circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="circle-progress" style="stroke-dashoffset: 59.69;"></circle>
+                            </svg>
+                            <div class="circle-content">
+                                <span class="attendance-percent" id="attendancePercent">87%</span>
+                                <span class="attendance-label">Attendance</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Stats -->
+                    <div class="attendance-stats">
+                        <div class="stat-box present">
+                            <div class="stat-header">
+                                <span class="stat-icon">✓</span>
+                                <span class="stat-title">Present</span>
+                            </div>
+                            <div class="stat-value" id="presentDays">21</div>
+                            <div class="stat-text">days in April</div>
+                        </div>
+
+                        <div class="stat-box absent">
+                            <div class="stat-header">
+                                <span class="stat-icon">✕</span>
+                                <span class="stat-title">Absent</span>
+                            </div>
+                            <div class="stat-value" id="absentDays">3</div>
+                            <div class="stat-text">days in April</div>
+                        </div>
+
+                        <div class="stat-box total">
+                            <div class="stat-header">
+                                <span class="stat-icon">📅</span>
+                                <span class="stat-title">Total</span>
+                            </div>
+                            <div class="stat-value" id="totalDays">24</div>
+                            <div class="stat-text">working days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Status -->
+                <div class="attendance-status">
+                    <div class="status-header">Status</div>
+                    <div class="status-bar">
+                        <div class="status-present" style="width: 87%;" id="statusBar"></div>
+                    </div>
+                    <div class="status-legend">
+                        <span class="legend-item">
+                            <span class="legend-color present-color"></span>
+                            <span>87% Present</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-color absent-color"></span>
+                            <span>13% Absent</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recovery & Distinction Plan Card -->
+            <div class="card plan-card hidden" id="planCard">
+                <h2>Your Personalized Plan to Achieve Distinction</h2>
+                <p class="card-subtitle">Tailored recommendations based on your performance</p>
+                
+                <!-- Target Box -->
+                <div class="target-box">
+                    <div class="target-item">
+                        <div class="target-label">Current Marks</div>
+                        <div class="target-value" id="currentMarksTarget">0</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label">Target for Distinction</div>
+                        <div class="target-value distinction">75+</div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label">Required Improvement</div>
+                        <div class="target-value improvement" id="improvementTarget">0</div>
+                    </div>
+                </div>
+
+                <!-- Plan Recommendations -->
+                <div class="plan-recommendations">
+                    <h3 class="plan-title">📋 Your Action Plan</h3>
+                    <ul class="plan-list" id="planList">
+                        <!-- Will be populated by JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- Motivation Message -->
+                <div class="motivation-box" id="motivationBox"></div>
+            </div>
+
+            <!-- Suggestions & Tips Card -->
+            <div class="card suggestions-card hidden" id="suggestionsCard">
+                <h2>💡 Suggestions & Tips to Boost Your Performance</h2>
+                <p class="card-subtitle">Personalized guidance based on your current performance metrics</p>
+                
+                <!-- Attendance Suggestions -->
+                <div class="suggestion-section" id="attendanceSuggestionSection">
+                    <div class="suggestion-header attended-icon">📍 Attendance Tips</div>
+                    <ul class="suggestion-list" id="attendanceSuggestions">
+                        <!-- Populated by JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- Marks Suggestions -->
+                <div class="suggestion-section" id="marksSuggestionSection">
+                    <div class="suggestion-header marks-icon">📚 Academic Performance Tips</div>
+                    <ul class="suggestion-list" id="marksSuggestions">
+                        <!-- Populated by JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- General Study Tips -->
+                <div class="suggestion-section">
+                    <div class="suggestion-header general-icon">⭐ General Study Tips</div>
+                    <ul class="suggestion-list">
+                        <li>Maintain a consistent daily study routine of at least 2-3 hours</li>
+                        <li>Create a dedicated study space free from distractions</li>
+                        <li>Use active recall and spaced repetition for better retention</li>
+                        <li>Take short breaks (5-10 mins) every 30 minutes of study</li>
+                        <li>Organize your notes in a structured format (mind maps, summaries)</li>
+                        <li>Connect with study groups for peer learning and motivation</li>
+                    </ul>
+                </div>
+
+                <!-- Quick Stats Summary -->
+                <div class="stats-summary" id="statsSummary">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 SAIT - Student Activity Intelligence Tracker. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

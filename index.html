@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIT Student Dashboard | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Left Section - Brand & Info -->
+        <div class="login-left">
+            <div class="brand-section">
+                <div class="logo-icon">📊</div>
+                <h1 class="brand-title">SAIT</h1>
+                <p class="brand-subtitle">Student Activity Intelligence Tracker</p>
+            </div>
+
+            <div class="info-section">
+                <h2>Welcome to SAIT</h2>
+                <p>Track your academic performance, attendance, and learning activities in real-time with intelligent insights and personalized recommendations.</p>
+                
+                <ul class="features-list">
+                    <li>
+                        <span class="feature-icon">✓</span>
+                        <span>Real-time Performance Analytics</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">✓</span>
+                        <span>Intelligent Activity Tracking</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">✓</span>
+                        <span>Personalized Recommendations</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">✓</span>
+                        <span>Attendance & Marks Management</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-footer">
+                <p>Secure • Reliable • Student-Focused</p>
+            </div>
+        </div>
+
+        <!-- Right Section - Login Form -->
+        <div class="login-right">
+            <div class="login-form-wrapper">
+                <div class="form-header">
+                    <h2>Sign In</h2>
+                    <p>Access your student dashboard</p>
+                </div>
+
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <!-- Role Selection -->
+                    <fieldset class="form-fieldset">
+                        <legend class="fieldset-legend">Login as</legend>
+                        <div class="role-options">
+                            <label class="role-label">
+                                <input type="radio" name="role" value="student" checked class="role-radio">
+                                <span class="role-name">Student</span>
+                                <span class="role-desc">Access your personal dashboard</span>
+                            </label>
+                            <label class="role-label">
+                                <input type="radio" name="role" value="faculty" class="role-radio">
+                                <span class="role-name">Faculty</span>
+                                <span class="role-desc">Access faculty portal</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- ID Input -->
+                    <div class="form-group">
+                        <label for="userId" class="form-label">College ID or Username</label>
+                        <input 
+                            type="text" 
+                            id="userId" 
+                            name="userId" 
+                            placeholder="Enter your college ID (e.g., 2024001)" 
+                            class="form-input" 
+                            required
+                        >
+                        <small class="form-help">Enter your 7-digit college ID or registered username</small>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Remember & Forgot -->
+                    <div class="form-extras">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember" class="checkbox-input">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-login">Sign In</button>
+                </form>
+
+                <!-- Footer Links -->
+                <div class="form-footer">
+                    <p class="no-account">
+                        New to SAIT? <a href="#" class="signup-link">Contact your institution</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="security-notice">
+                <span class="lock-icon">🔒</span>
+                <p>Secure connection • Authorized access only • 256-bit encryption</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 SAIT. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Support</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Handle login with role-based redirection
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const userId = document.getElementById('userId').value;
+            
+            // Store user info in sessionStorage for dashboard access
+            sessionStorage.setItem('userRole', role);
+            sessionStorage.setItem('userId', userId);
+            
+            // Redirect based on role
+            if (role === 'student') {
+                window.location.href = 'dashboard.html';
+            } else if (role === 'faculty') {
+                window.location.href = 'faculty-dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

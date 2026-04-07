@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIT Faculty Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="faculty-styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 SAIT Faculty Dashboard</h1>
+            <p class="subtitle">Student Activity Intelligence Tracker</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <!-- Faculty Info Section -->
+    <section class="faculty-info">
+        <div class="faculty-card">
+            <h2>Faculty Information</h2>
+            <div class="faculty-details">
+                <div class="detail-item">
+                    <label>Name:</label>
+                    <span>Dr. Rajesh Kumar</span>
+                </div>
+                <div class="detail-item">
+                    <label>Department:</label>
+                    <span>Computer Science & Engineering</span>
+                </div>
+                <div class="detail-item">
+                    <label>Designation:</label>
+                    <span>Associate Professor</span>
+                </div>
+                <div class="detail-item">
+                    <label>Employee ID:</label>
+                    <span>EMP2020001</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu">
+        <button class="nav-btn active" onclick="showSection('overview')">Class Overview</button>
+        <button class="nav-btn" onclick="showSection('low-attendance')">Low Attendance Students</button>
+        <button class="nav-btn" onclick="showSection('low-marks')">Low Marks Students</button>
+        <button class="nav-btn" onclick="showSection('add-update')">Add/Update Student Activity</button>
+        <button class="nav-btn" onclick="showSection('alerts')">Alerts Panel</button>
+        <button class="nav-btn" onclick="showSection('reports')">Reports</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Class Overview Section -->
+        <section id="overview" class="content-section active">
+            <h2>Class Overview</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Attendance %</th>
+                            <th>Marks</th>
+                            <th>LMS Time (hrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overviewTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Low Attendance Students Section -->
+        <section id="low-attendance" class="content-section">
+            <h2>Low Attendance Students (< 75%)</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Attendance %</th>
+                            <th>Marks</th>
+                            <th>LMS Time (hrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lowAttendanceTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Low Marks Students Section -->
+        <section id="low-marks" class="content-section">
+            <h2>Low Marks Students (< 60)</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Attendance %</th>
+                            <th>Marks</th>
+                            <th>LMS Time (hrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lowMarksTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add/Update Student Activity Section -->
+        <section id="add-update" class="content-section">
+            <h2>Add/Update Student Activity</h2>
+            <div class="form-container">
+                <form id="studentForm" class="activity-form">
+                    <div class="form-group">
+                        <label for="rollNo">Roll No:</label>
+                        <input type="text" id="rollNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Attendance %:</label>
+                        <input type="number" id="attendance" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="marks">Marks:</label>
+                        <input type="number" id="marks" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lmsTime">LMS Time (hrs):</label>
+                        <input type="number" id="lmsTime" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save</button>
+                        <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Alerts Panel Section -->
+        <section id="alerts" class="content-section">
+            <h2>Alerts Panel</h2>
+            <div id="alertsContainer" class="alerts-container">
+                <!-- Critical alerts will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="content-section">
+            <h2>Reports</h2>
+            <div class="reports-container">
+                <div class="report-card">
+                    <h3>Class Summary</h3>
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <label>Total Students:</label>
+                            <span id="totalStudentsReport">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Average Attendance:</label>
+                            <span id="avgAttendanceReport">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Average Marks:</label>
+                            <span id="avgMarksReport">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Low Attendance (< 75%):</label>
+                            <span id="lowAttendanceCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Low Marks (< 60):</label>
+                            <span id="lowMarksCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <label>Critical Cases:</label>
+                            <span id="criticalCasesCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 SAIT - Faculty Portal. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Sample student data
+        const studentData = [
+            { rollNo: '2024001', name: 'Sachin Kumar', attendance: 87, marks: 78, lmsTime: 45.5 },
+            { rollNo: '2024002', name: 'Priya Sharma', attendance: 92, marks: 85, lmsTime: 52.0 },
+            { rollNo: '2024003', name: 'Rajesh Singh', attendance: 65, marks: 55, lmsTime: 28.5 },
+            { rollNo: '2024004', name: 'Anjali Patel', attendance: 80, marks: 72, lmsTime: 38.0 },
+            { rollNo: '2024005', name: 'Vikas Kumar', attendance: 95, marks: 88, lmsTime: 58.5 },
+            { rollNo: '2024006', name: 'Sneha Gupta', attendance: 70, marks: 62, lmsTime: 32.0 },
+            { rollNo: '2024007', name: 'Amit Sharma', attendance: 78, marks: 68, lmsTime: 35.5 },
+            { rollNo: '2024008', name: 'Neha Singh', attendance: 85, marks: 75, lmsTime: 42.0 },
+            { rollNo: '2024009', name: 'Rohan Verma', attendance: 55, marks: 52, lmsTime: 25.0 },
+            { rollNo: '2024010', name: 'Divya Nair', attendance: 90, marks: 82, lmsTime: 48.5 }
+        ];
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserRole();
+            populateOverviewTable();
+            populateLowAttendanceTable();
+            populateLowMarksTable();
+            generateAlerts();
+            updateReportsSummary();
+        });
+
+        // Show section function
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Populate overview table
+        function populateOverviewTable() {
+            const tbody = document.getElementById('overviewTableBody');
+            tbody.innerHTML = '';
+
+            studentData.forEach(student => {
+                const row = `
+                    <tr>
+                        <td>${student.rollNo}</td>
+                        <td>${student.name}</td>
+                        <td>${student.attendance}%</td>
+                        <td>${student.marks}</td>
+                        <td>${student.lmsTime}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Populate low attendance table
+        function populateLowAttendanceTable() {
+            const tbody = document.getElementById('lowAttendanceTableBody');
+            tbody.innerHTML = '';
+
+            const lowAttendanceStudents = studentData.filter(student => student.attendance < 75);
+
+            lowAttendanceStudents.forEach(student => {
+                const row = `
+                    <tr>
+                        <td>${student.rollNo}</td>
+                        <td>${student.name}</td>
+                        <td class="low-value">${student.attendance}%</td>
+                        <td>${student.marks}</td>
+                        <td>${student.lmsTime}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Populate low marks table
+        function populateLowMarksTable() {
+            const tbody = document.getElementById('lowMarksTableBody');
+            tbody.innerHTML = '';
+
+            const lowMarksStudents = studentData.filter(student => student.marks < 60);
+
+            lowMarksStudents.forEach(student => {
+                const row = `
+                    <tr>
+                        <td>${student.rollNo}</td>
+                        <td>${student.name}</td>
+                        <td>${student.attendance}%</td>
+                        <td class="low-value">${student.marks}</td>
+                        <td>${student.lmsTime}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Handle form submission
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addOrUpdateStudent();
+        });
+
+        // Add or update student
+        function addOrUpdateStudent() {
+            const rollNo = document.getElementById('rollNo').value.trim();
+            const attendance = parseFloat(document.getElementById('attendance').value);
+            const marks = parseFloat(document.getElementById('marks').value);
+            const lmsTime = parseFloat(document.getElementById('lmsTime').value);
+
+            if (!rollNo || isNaN(attendance) || isNaN(marks) || isNaN(lmsTime)) {
+                alert('Please fill all fields with valid values');
+                return;
+            }
+
+            const existingIndex = studentData.findIndex(student => student.rollNo === rollNo);
+
+            if (existingIndex !== -1) {
+                // Update existing student
+                studentData[existingIndex] = { rollNo, name: studentData[existingIndex].name, attendance, marks, lmsTime };
+                alert('Student data updated successfully!');
+            } else {
+                // Add new student
+                const name = prompt('Enter student name:');
+                if (name) {
+                    studentData.push({ rollNo, name, attendance, marks, lmsTime });
+                    alert('New student added successfully!');
+                }
+            }
+
+            // Refresh all tables and data
+            populateOverviewTable();
+            populateLowAttendanceTable();
+            populateLowMarksTable();
+            generateAlerts();
+            updateReportsSummary();
+            resetForm();
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('studentForm').reset();
+        }
+
+        // Generate alerts
+        function generateAlerts() {
+            const alertsContainer = document.getElementById('alertsContainer');
+            alertsContainer.innerHTML = '';
+
+            const criticalStudents = studentData.filter(student => student.attendance < 75 && student.marks < 60);
+
+            if (criticalStudents.length === 0) {
+                alertsContainer.innerHTML = '<div class="alert success">No critical alerts at this time.</div>';
+                return;
+            }
+
+            criticalStudents.forEach(student => {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert critical';
+                alertDiv.innerHTML = `
+                    <strong>CRITICAL:</strong> ${student.name} (${student.rollNo}) - 
+                    Low attendance (${student.attendance}%) and low marks (${student.marks})
+                `;
+                alertsContainer.appendChild(alertDiv);
+            });
+        }
+
+        // Update reports summary
+        function updateReportsSummary() {
+            const totalStudents = studentData.length;
+            const avgAttendance = studentData.reduce((sum, student) => sum + student.attendance, 0) / totalStudents;
+            const avgMarks = studentData.reduce((sum, student) => sum + student.marks, 0) / totalStudents;
+            const lowAttendanceCount = studentData.filter(student => student.attendance < 75).length;
+            const lowMarksCount = studentData.filter(student => student.marks < 60).length;
+            const criticalCasesCount = studentData.filter(student => student.attendance < 75 && student.marks < 60).length;
+
+            document.getElementById('totalStudentsReport').textContent = totalStudents;
+            document.getElementById('avgAttendanceReport').textContent = avgAttendance.toFixed(1) + '%';
+            document.getElementById('avgMarksReport').textContent = avgMarks.toFixed(1);
+            document.getElementById('lowAttendanceCount').textContent = lowAttendanceCount;
+            document.getElementById('lowMarksCount').textContent = lowMarksCount;
+            document.getElementById('criticalCasesCount').textContent = criticalCasesCount;
+        }
+    </script>
+</body>
+</html>
